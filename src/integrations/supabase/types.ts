@@ -25,6 +25,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string
           archived_at?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           size_policy: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -92,6 +94,7 @@ export type Database = {
           submission_id: string
           target_student_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           kind: string
@@ -128,6 +131,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -147,6 +151,7 @@ export type Database = {
           run_id: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           run_id: string
           student_id: string
@@ -178,6 +183,7 @@ export type Database = {
           group_index: number
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           distribution_id: string
           group_index: number
@@ -213,6 +219,7 @@ export type Database = {
           run_id: string
           score: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_favorite?: boolean
@@ -249,6 +256,7 @@ export type Database = {
           status: string
           time_limit_seconds: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           config_id: string
@@ -288,6 +296,7 @@ export type Database = {
           id: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -318,6 +327,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -349,6 +359,7 @@ export type Database = {
           student_id: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           id?: string
@@ -383,7 +394,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      classes_archive_housekeeping: { Args: never; Returns: undefined }
+      classes_archive_housekeeping: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       owns_class: { Args: { _class_id: string }; Returns: boolean }
       owns_config: { Args: { _config_id: string }; Returns: boolean }
       owns_distribution: { Args: { _dist_id: string }; Returns: boolean }
